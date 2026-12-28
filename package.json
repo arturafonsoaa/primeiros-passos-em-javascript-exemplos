@@ -1,0 +1,12 @@
+{
+  "name": "primeiros-passos-em-javascript-exemplos",
+  "private": true,
+  "type": "module",
+  "description": "Exemplos e verificador dos trechos de código do livro Primeiros passos em JavaScript.",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "verificar": "node verificar.mjs"
+  }
+}

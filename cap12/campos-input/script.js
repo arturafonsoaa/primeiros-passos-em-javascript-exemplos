@@ -1,0 +1,74 @@
+// O boletim da turma, desenhado na página a partir do array.
+
+// A turma do capítulo 10: cada aluno é um objeto.
+const turma = [
+  { nome: "Ana", nota: 8 },
+  { nome: "Bruno", nota: 5.5 },
+  { nome: "Carla", nota: 9.5 },
+  { nome: "Davi", nota: 6 },
+  { nome: "Elisa", nota: 7 }
+];
+
+// Devolve true se o aluno ficou abaixo de 7.
+function ehReprovado(aluno) {
+  return aluno.nota < 7;
+}
+
+// A média das notas dos alunos.
+function calcularMedia(lista) {
+  let soma = 0;
+  for (const aluno of lista) {
+    soma += aluno.nota;
+  }
+  return soma / lista.length;
+}
+
+// Cria o <li> de um aluno, com a classe abaixo quando a nota é
+// menor que 7. Devolve o <li>, ainda fora da página.
+function criarLinha(aluno) {
+  const linha = document.createElement("li");
+  linha.textContent = `${aluno.nome}: ${aluno.nota}`;
+  if (ehReprovado(aluno)) {
+    linha.classList.add("abaixo");
+  }
+  return linha;
+}
+
+// Desenha o boletim e o resumo a partir da lista de alunos.
+function desenharTurma(lista) {
+  const boletim = document.querySelector("#boletim");
+  boletim.textContent = "";
+  for (const aluno of lista) {
+    boletim.append(criarLinha(aluno));
+  }
+  const resumo = document.querySelector("#resumo");
+  if (lista.length === 0) {
+    resumo.textContent = "Nenhum aluno.";
+  } else {
+    const media = calcularMedia(lista).toFixed(1);
+    const abaixo = lista.filter(ehReprovado).length;
+    resumo.textContent = `Alunos: ${lista.length}. ` +
+      `Média: ${media}. Abaixo de 7: ${abaixo}.`;
+  }
+}
+
+// Ouvinte do clique no botão: acrescenta o Fábio à turma e
+// desenha o boletim de novo.
+function acrescentarFabio() {
+  turma.push({ nome: "Fábio", nota: 10 });
+  desenharTurma(turma);
+}
+
+// Ouvinte do campo do nome: escreve no console o que está nele.
+function mostrarNome() {
+  const campoNome = document.querySelector("#campoNome");
+  console.log(campoNome.value);
+}
+
+// A parte principal: o boletim ao abrir a página e o botão à
+// espera do clique.
+desenharTurma(turma);
+const acrescentar = document.querySelector("#acrescentar");
+acrescentar.addEventListener("click", acrescentarFabio);
+const campoNome = document.querySelector("#campoNome");
+campoNome.addEventListener("input", mostrarNome);

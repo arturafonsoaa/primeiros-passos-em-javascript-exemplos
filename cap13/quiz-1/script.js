@@ -1,0 +1,94 @@
+// O quiz: uma pergunta de cada vez, com as alternativas em
+// botões. No fim, quantas a pessoa acertou, e um botão para jogar
+// de novo.
+//
+// O plano:
+// 1. As perguntas: o enunciado, as alternativas e o índice da
+//    alternativa certa de cada uma. Elas não mudam.
+// 2. O estado: a pergunta da vez, os acertos e a escolha da
+//    pessoa nesta pergunta.
+// 3. As funções que respondem, sem mexer na página:
+//    ehRespostaCerta, descreverProgresso e descreverResultado.
+// 4. As funções que criam e desenham: criarAlternativa,
+//    desenharPergunta, desenharCorrecao, desenharFim e
+//    desenharQuiz, que escolhe entre a pergunta e o fim.
+// 5. Os ouvintes: escolherAlternativa, irParaProxima e
+//    comecarQuiz, que também abre o quiz.
+// 6. A parte principal: começar o quiz.
+
+// As perguntas do quiz.
+const perguntas = [
+  {
+    enunciado: "Qual palavra cria uma variável que não muda?",
+    alternativas: ["let", "const", "function"],
+    certa: 1
+  },
+  {
+    enunciado: "Qual é o índice do primeiro item de um array?",
+    alternativas: ["0", "1", "-1"],
+    certa: 0
+  },
+  {
+    enunciado: "Quantas voltas dá for (let i = 0; i < 3; i++)?",
+    alternativas: ["2", "3", "4"],
+    certa: 1
+  },
+  {
+    enunciado: "Qual método põe um item no fim de um array?",
+    alternativas: ["pop", "push", "join"],
+    certa: 1
+  },
+  {
+    enunciado: "Qual evento acontece no envio de um formulário?",
+    alternativas: ["click", "input", "submit"],
+    certa: 2
+  }
+];
+
+// O estado: o índice da pergunta da vez, os acertos e o índice da
+// alternativa escolhida nesta pergunta, ou null enquanto a pessoa
+// não escolheu.
+let atual = 0;
+let acertos = 0;
+let escolha = null;
+
+// O texto do progresso, como "Pergunta 2 de 5".
+function descreverProgresso(numero, total) {
+  return `Pergunta ${numero} de ${total}`;
+}
+
+// Cria o <li> de uma alternativa, com um botão que guarda o
+// índice dela. Devolve o <li>, ainda fora da página.
+function criarAlternativa(texto, indice) {
+  const linha = document.createElement("li");
+  const botao = document.createElement("button");
+  botao.textContent = texto;
+  botao.dataset.indice = indice;
+  linha.append(botao);
+  return linha;
+}
+
+// Desenha a pergunta da vez: o progresso, o enunciado e uma
+// alternativa para cada item do array.
+function desenharPergunta() {
+  const pergunta = perguntas[atual];
+  const progresso = document.querySelector("#progresso");
+  const enunciado = document.querySelector("#enunciado");
+  const alternativas = document.querySelector("#alternativas");
+  progresso.textContent =
+    descreverProgresso(atual + 1, perguntas.length);
+  enunciado.textContent = pergunta.enunciado;
+  alternativas.textContent = "";
+  for (let i = 0; i < pergunta.alternativas.length; i++) {
+    const texto = pergunta.alternativas[i];
+    alternativas.append(criarAlternativa(texto, i));
+  }
+}
+
+// Desenha a página inteira a partir do estado.
+function desenharQuiz() {
+  desenharPergunta();
+}
+
+// A parte principal: a página desenhada a partir do estado.
+desenharQuiz();

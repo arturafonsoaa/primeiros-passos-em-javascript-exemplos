@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>Agenda de contatos</title>
+    <style>
+      .cartao {
+        list-style: none;
+        border: 1px solid;
+        padding: 8px;
+        margin-bottom: 8px;
+      }
+      .favorito {
+        border-width: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Agenda de contatos</h1>
+    <form id="formulario">
+      <label for="campoNome">Nome</label>
+      <input id="campoNome">
+      <label for="campoTelefone">Telefone</label>
+      <input id="campoTelefone">
+      <label for="campoEmail">E-mail</label>
+      <input id="campoEmail">
+      <button>Acrescentar</button>
+    </form>
+    <p id="aviso"></p>
+    <p id="resumo"></p>
+    <ul id="cartoes"></ul>
+    <script src="script.js"></script>
+  </body>
+</html>

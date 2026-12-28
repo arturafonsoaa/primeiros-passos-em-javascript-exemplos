@@ -1,0 +1,10 @@
+console.log("7 x 1 = 7");
+console.log("7 x 2 = 14");
+console.log("7 x 3 = 21");
+console.log("7 x 4 = 28");
+console.log("7 x 5 = 35");
+console.log("7 x 6 = 42");
+console.log("7 x 7 = 49");
+console.log("7 x 8 = 56");
+console.log("7 x 9 = 63");
+console.log("7 x 10 = 70");
